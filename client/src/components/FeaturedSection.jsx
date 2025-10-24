@@ -2,10 +2,12 @@ import { ArrowRightIcon } from "lucide-react";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import BlureCircle from "./BlureCircle";
-import { dummyShowsData } from "../assets/assets";
 import MovieCard from "./MovieCard";
+import { useAppContext } from "../context/appContext";
 
 const FeaturedSection = () => {
+    const { shows } = useAppContext();
+
     const navigate = useNavigate();
 
     return (
@@ -30,7 +32,7 @@ const FeaturedSection = () => {
 
             {/* Cards */}
             <div className="flex flex-wrap max-sm:justify-center gap-8 mt-8">
-                {dummyShowsData.slice(0, 4).map((show) => (
+                {shows.slice(0, 4).map((show) => (
                     <MovieCard 
                         key={show._id} 
                         movie={show}

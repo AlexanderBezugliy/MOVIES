@@ -1,24 +1,38 @@
 import React, { useEffect, useState } from 'react'
-import { dummyBookingData } from '../assets/assets';
 import Loading from '../components/Loading';
 import BlureCircle from '../components/BlureCircle';
 import { timeFormat } from '../lib/timeFormat';
 import { dateFormat } from '../lib/dateFormat';
+import { useAppContext } from '../context/appContext';
 
 const MyBookings = () => {
+    const { axios, getToken, user, image_base_url } = useAppContext();
+
     const [bookings, setBookings] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
 
     const currency = import.meta.env.VITE_CURRENCY;
 
-    const getMyBookings = () => {
-        setBookings(dummyBookingData)
-        setIsLoading(false)
+    const getMyBookings = async () => {
+        try {
+            const { data } = await axios.get('/api/user/bookings', { headers: {Authorization: `Bearer ${await getToken()}`} })
+
+            if (data.success) {
+                setBookings(data.bookings)
+            }
+
+        } catch (error) {
+            console.log(error)
+        }
+
+        setIsLoading(false);
     }
 
     useEffect(() => {
-        getMyBookings()
-    }, [])
+        if (user) {
+            getMyBookings()
+        }
+    }, [user])
 
 
   return !isLoading ? (
@@ -41,7 +55,7 @@ const MyBookings = () => {
                 <div className='flex flex-col md:flex-row'>
                     {/* img poster */}
                     <img 
-                        src={booking.show.movie.poster_path} 
+                        src={image_base_url + booking.show.movie.poster_path} 
                         alt="poster-path" 
                         className='md:max-w-45 aspect-video h-auto object-cover object-bottom rounded' 
                     />

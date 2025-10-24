@@ -1,10 +1,21 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import AdminNavbar from '../../components/admin/AdminNavbar'
 import AdminSideBar from '../../components/admin/AdminSideBar'
 import { Outlet } from 'react-router-dom'
+import { useAppContext } from '../../context/appContext'
+import Loading from '../../components/Loading'
+
+
 
 const Layout = () => {
-  return (
+    const { isAdmin, fetchIsAdmin } = useAppContext();
+
+    useEffect(() => {
+        fetchIsAdmin()
+    }, [])
+
+
+  return isAdmin ? (
     <>
         <AdminNavbar />
 
@@ -16,7 +27,11 @@ const Layout = () => {
             </div>
         </div>
     </>
+  ) : (
+    <Loading />
   )
 }
 
-export default Layout
+
+
+export default Layout;
